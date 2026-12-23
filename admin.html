@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zadaish Couture — Admin Panel</title>
+<style>
+:root{--ink:#171512;--gold:#b18a55;--cream:#f7f3ed;--line:#e7dfd4}
+*{box-sizing:border-box}body{font-family:Arial;background:var(--cream);color:var(--ink);margin:0;padding:25px}
+main{max-width:980px;margin:auto}h1{font:38px Georgia;font-weight:normal}h2{font:25px Georgia;font-weight:normal}
+.panel{background:#fff;padding:22px;margin:18px 0;border:1px solid var(--line)}
+input,textarea,select{display:block;width:100%;padding:12px;margin:8px 0 14px;border:1px solid #ddd;background:white}
+button{padding:12px 18px;background:var(--ink);color:#fff;border:0;cursor:pointer}button:disabled{opacity:.5}
+.muted{color:#777;font-size:12px;line-height:1.7}.meter{height:9px;background:#eee;margin:12px 0}.meter span{display:block;height:9px;background:var(--gold);width:0}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}
+.product{border:1px solid var(--line);padding:10px;background:#fbf9f5}.product img{width:100%;height:155px;object-fit:cover;background:#eee}
+.product b{display:block;font:16px Georgia;margin:8px 0}.product button{padding:8px;font-size:11px}
+.preview{max-width:140px;max-height:160px;display:none;margin:8px 0;object-fit:cover}
+.notice{padding:10px;background:#f6f0e6;color:#68563e;font-size:12px}
+
+/* BLACK & GOLD ADMIN THEME */
+:root{--ink:#080808;--gold:#d4af37;--cream:#090909;--line:#5b471d}
+body{background:#080808;color:#f3e6c2}
+h1,h2{color:#e7c65b}
+.panel{background:#121212;border:1px solid #5b471d;box-shadow:0 8px 25px rgba(0,0,0,.25)}
+input,textarea,select{background:#090909;color:#f5edda;border:1px solid #6a531e}
+input::placeholder,textarea::placeholder{color:#93866a}
+input:focus,textarea:focus,select:focus{outline:1px solid #d4af37;border-color:#d4af37}
+button{background:#d4af37;color:#080808;font-weight:bold;border:1px solid #d4af37}
+button:hover{background:#f0d779;border-color:#f0d779}
+button:disabled{opacity:.5}
+.muted{color:#c3b797}.meter{background:#302714}.meter span{background:#d4af37}
+.product{border:1px solid #5b471d;background:#0b0b0b;color:#f2dfaa}
+.product img{background:#211b0e;border:1px solid #3c2f13}
+.notice{background:#2a210e;color:#e8d18a;border:1px solid #80651e}
+.preview{border:1px solid #80651e}.collection-upload-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.collection-upload{border:1px solid #5b471d;padding:14px;background:#0b0b0b}.collection-upload b{display:block;color:#e7c65b;font-family:Georgia;margin-bottom:8px}.collection-upload input{font-size:12px}
+
+</style></head><body><main>
+<h1>Zadaish Couture</h1><p class="muted">Private store management · Add up to 50 dresses with photos.</p>
+<section class="panel"><h2>Admin login</h2>
+<input id="email" type="email" placeholder="Admin email"><input id="password" type="password" placeholder="Password">
+<button id="login">Login</button><button id="logout" type="button">Logout</button><p id="status" class="muted"></p></section>
+<section class="panel"><h2>Homepage collection photos</h2><p class="muted">Choose a photo for each of the three large collection boxes shown on the homepage. You can replace them any time.</p>
+<div class="collection-upload-grid">
+<div class="collection-upload"><b>1. Everyday Elegance</b><input type="file" id="collection-everyday" accept="image/jpeg,image/png,image/webp"><button type="button" onclick="uploadCollectionPhoto('everyday')">Upload photo</button><p class="muted" id="status-everyday"></p></div>
+<div class="collection-upload"><b>2. Statement Dresses</b><input type="file" id="collection-statement" accept="image/jpeg,image/png,image/webp"><button type="button" onclick="uploadCollectionPhoto('statement')">Upload photo</button><p class="muted" id="status-statement"></p></div>
+<div class="collection-upload"><b>3. New Season</b><input type="file" id="collection-season" accept="image/jpeg,image/png,image/webp"><button type="button" onclick="uploadCollectionPhoto('season')">Upload photo</button><p class="muted" id="status-season"></p></div>
+</div><p class="muted">JPG, PNG or WEBP · Maximum 5 MB per photo.</p></section>
+<section class="panel"><h2>Add a dress</h2><p id="capacity">0 / 50 dress spaces used</p><div class="meter"><span id="meter"></span></div>
+<form id="productForm">
+<label>Dress name</label><input id="name" maxlength="120" required placeholder="e.g. Embroidered 3-Piece Suit">
+<label>Details</label><textarea id="description" rows="3" placeholder="Fabric, color, work, care instructions..."></textarea>
+<label>Price (PKR)</label><input id="price" type="number" min="0" step="1" required placeholder="e.g. 8500">
+<label>Category</label><select id="category"><option value="everyday">Everyday</option><option value="dresses">Dresses</option><option value="formal">Formal</option><option value="new">New Arrivals</option></select>
+<label>Dress photo (JPG, PNG or WEBP; max 5 MB)</label><input id="image" type="file" accept="image/jpeg,image/png,image/webp" required>
+<img id="preview" class="preview" alt="Photo preview">
+<button id="save" type="submit">Upload dress</button>
+</form><p class="muted">Recommended image: portrait photo, around 800 × 1000 pixels. Keep a backup of your original photos.</p></section>
+<section class="panel"><h2>Your 50 dress spaces</h2><div class="products" id="products"></div></section>
+<section class="panel"><h2>Customer orders</h2><div id="orders" class="muted">Login to view orders.</div></section>
+</main><script>
+let token=localStorage.getItem('zadaishAdminToken')||'';
+const $=id=>document.getElementById(id);
+async function api(url,opts={}){const headers={'Authorization':'Bearer '+token,...(opts.headers||{})};if(!(opts.body instanceof FormData))headers['Content-Type']='application/json';const r=await fetch(url,{...opts,headers});const d=await r.json();if(!r.ok)throw Error(d.error||'Request failed');return d}
+async function load(){
+ try{
+  const d=await api('/api/products');const n=d.products.length;$('capacity').textContent=`${n} / 50 dress spaces used`;$('meter').style.width=(n/50*100)+'%';
+  $('products').innerHTML=d.products.map(p=>`<div class="product"><img src="${p.image_url}" alt=""><b>${p.name}</b><span class="muted">PKR ${Number(p.price).toLocaleString('en-PK')}</span><button onclick="deleteProduct(${p.id})">Delete</button></div>`).join('');
+  for(let i=n;i<50;i++)$('products').insertAdjacentHTML('beforeend',`<div class="product"><div style="height:155px;display:grid;place-items:center;color:#b18a55;background:#f1ece5;font-size:28px">＋</div><b>Empty space ${i+1}</b><span class="muted">Ready for a new dress</span></div>`);
+  const o=await api('/api/admin/orders');$('orders').innerHTML=o.orders.map(x=>`<div style="padding:12px 0;border-bottom:1px solid #eee"><b>Order #${x.id}</b> — ${x.name} (${x.email}) — PKR ${x.total}<br><span class="muted">${x.items.map(i=>`${i.name}, size ${i.size}, qty ${i.quantity}`).join(' · ')} · ${x.status}</span></div>`).join('')||'No orders yet.';
+ }catch(e){$('status').textContent=e.message}
+}
+window.uploadCollectionPhoto=async slot=>{const input=$('collection-'+slot);const file=input.files[0];const status=$('status-'+slot);if(!file){status.textContent='Please choose a photo first.';return}const form=new FormData();form.append('image',file);status.textContent='Uploading…';try{await api('/api/admin/category-images/'+slot,{method:'POST',body:form});status.textContent='Photo saved. Refresh the homepage to see it.';input.value=''}catch(e){status.textContent=e.message}};
+$('login').onclick=async()=>{try{const d=await api('/api/auth/login',{method:'POST',body:JSON.stringify({email:$('email').value,password:$('password').value})});if(d.user.role!=='admin')throw Error('This account is not an admin.');token=d.token;localStorage.setItem('zadaishAdminToken',token);$('status').textContent='Admin signed in.';load()}catch(e){$('status').textContent=e.message}};
+$('logout').onclick=()=>{token='';localStorage.removeItem('zadaishAdminToken');$('status').textContent='Logged out.'};
+$('image').onchange=()=>{const f=$('image').files[0];if(!f)return;const url=URL.createObjectURL(f);$('preview').src=url;$('preview').style.display='block'};
+$('productForm').onsubmit=async e=>{e.preventDefault();const button=$('save');button.disabled=true;try{const form=new FormData();form.append('name',$('name').value);form.append('description',$('description').value);form.append('price',$('price').value);form.append('category',$('category').value);form.append('image',$('image').files[0]);await api('/api/admin/products',{method:'POST',body:form});$('status').textContent='Dress and photo uploaded successfully.';$('productForm').reset();$('preview').style.display='none';load()}catch(e){$('status').textContent=e.message}finally{button.disabled=false}};
+window.deleteProduct=async id=>{if(!confirm('Delete this dress?'))return;try{await api('/api/products/'+id,{method:'DELETE'});load()}catch(e){$('status').textContent=e.message}};
+if(token)load();else $('products').innerHTML='Sign in as admin to see all 50 spaces.';
+</script></body></html>

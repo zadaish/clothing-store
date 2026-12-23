@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zadaish Couture | Timeless Elegance</title>
+<meta name="description" content="Discover timeless style at Zadaish Couture. Elegant pieces, thoughtfully selected.">
+<style>
+:root{--ink:#171512;--muted:#77716a;--cream:#f7f3ed;--gold:#b18a55;--line:#e7dfd4;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.announcement{background:#171512;color:#f8f2e9;text-align:center;padding:10px 16px;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+header{height:82px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#fbf9f5;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}
+.logo{font-family:Georgia,serif;font-size:25px;letter-spacing:2px}.logo span{display:block;text-align:center;font:9px Arial;letter-spacing:5px;margin-top:4px;color:var(--gold)}
+nav{display:flex;gap:30px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}nav a:hover,.text-link:hover{color:var(--gold)}
+.cart-trigger{background:transparent;border:1px solid var(--gold);padding:11px 15px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink)}
+.cart-trigger:hover{background:var(--ink);color:white;border-color:var(--ink)}
+.product-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.product-actions button{flex:1;min-width:95px;padding:11px 9px;font-size:9px;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--ink)}
+.add-cart{background:transparent;color:var(--ink)}
+.buy-now{background:var(--ink);color:white}
+.add-cart:hover{background:#e9e1d6}.buy-now:hover{background:var(--gold);border-color:var(--gold)}
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:none}
+.cart-overlay.open{display:block}
+.cart-panel{position:absolute;right:0;top:0;height:100%;width:min(440px,100%);background:#fbf9f5;padding:28px;overflow:auto;box-shadow:-10px 0 30px rgba(0,0,0,.12)}
+.cart-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:18px}
+.cart-head h2{font:30px Georgia,serif;font-weight:normal;margin:0}
+.close-cart{border:0;background:none;font-size:25px}
+.cart-item{display:grid;grid-template-columns:75px 1fr auto;gap:13px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.cart-item img{width:75px;height:90px;object-fit:cover}
+.cart-item h3{font:17px Georgia,serif;font-weight:normal;margin:0 0 7px}
+.cart-item p{font-size:11px;color:var(--muted);margin:0 0 8px}
+.qty-controls{display:flex;align-items:center;gap:9px;font-size:12px}
+.qty-controls button,.remove-item{border:1px solid var(--line);background:white;padding:4px 8px}
+.remove-item{font-size:10px;margin-top:7px}
+.cart-total{display:flex;justify-content:space-between;padding:22px 0;font-size:14px}
+.checkout-btn{display:block;width:100%;background:var(--ink);color:white;border:0;padding:16px;text-transform:uppercase;letter-spacing:1.5px;font-size:10px}
+.empty-cart{text-align:center;color:var(--muted);padding:45px 0;font-size:13px}
+@media(max-width:560px){.cart-trigger{margin-left:auto}.product-actions button{font-size:8px;padding:10px 5px}}
+.header-right{font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.hero{min-height:610px;display:grid;grid-template-columns:1fr 1fr;background:#ded5ca}
+.hero-copy{padding:90px 12% 80px 14%;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:bold}
+h1{font:clamp(48px,6vw,78px)/1.04 Georgia,serif;font-weight:normal;margin:22px 0}
+.hero-copy p{color:#625b53;line-height:1.9;font-size:14px;max-width:390px}
+.btn{display:inline-block;background:var(--ink);color:white;padding:16px 27px;font-size:10px;letter-spacing:2px;text-transform:uppercase;border:1px solid var(--ink);width:max-content;margin-top:22px;transition:.2s}
+.btn:hover{background:transparent;color:var(--ink)}
+.hero-image{min-height:610px;background:linear-gradient(0deg,rgba(0,0,0,.08),rgba(0,0,0,.02)),url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1400&q=85') center 35%/cover no-repeat;background-color:#b8a99a}
+.hero-image{background-image:url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1400&q=85')}
+.section{padding:86px 7%}.section-head{text-align:center;margin-bottom:42px}.section-head h2{font:42px Georgia,serif;font-weight:normal;margin:12px 0}.section-head p{font-size:13px;color:var(--muted)}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.category{height:380px;position:relative;overflow:hidden;background:#d8cfc4}
+.category img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.category:hover img{transform:scale(1.04)}
+.category-label{position:absolute;bottom:0;left:0;right:0;padding:25px;background:linear-gradient(transparent,rgba(0,0,0,.55));color:white}
+.category-label h3{font:29px Georgia,serif;font-weight:normal;margin:0 0 7px}.category-label span{font-size:9px;letter-spacing:2px;text-transform:uppercase}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.product-card{background:#fff}
+.product-image{height:330px;background:#e6ded3;position:relative;overflow:hidden}
+.product-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.product-card:hover img{transform:scale(1.04)}
+.product-info{padding:17px 15px 20px}.product-info h3{font:19px Georgia,serif;font-weight:normal;margin:0 0 8px}
+.product-info p{font-size:11px;color:var(--muted);line-height:1.6;margin:0 0 10px}.price{font-size:12px;letter-spacing:1px}
+.tag{position:absolute;top:13px;left:13px;background:#fbf8f2;padding:7px 10px;font-size:9px;letter-spacing:1px;text-transform:uppercase}
+.note{background:#e9e1d6;text-align:center;padding:66px 20px}.note h2{font:38px Georgia,serif;font-weight:normal;margin:12px 0}.note p{color:#625b53;font-size:13px;line-height:1.8;max-width:560px;margin:0 auto}
+footer{background:#171512;color:#eee7dc;padding:55px 7% 25px}.footer-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}.footer-brand{font:27px Georgia,serif;letter-spacing:2px}.footer-brand small{display:block;font:9px Arial;letter-spacing:4px;color:var(--gold);margin-top:7px}
+footer p,footer a{font-size:11px;color:#bdb4a8;line-height:1.9}footer h4{font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:normal}
+.copyright{border-top:1px solid #39342e;margin-top:35px;padding-top:20px;font-size:10px;color:#958b7f}
+@media(max-width:850px){nav{gap:13px} .hero{grid-template-columns:1fr}.hero-copy{padding:65px 9%}.hero-image{min-height:430px}.products{grid-template-columns:repeat(2,1fr)}.product-image{height:290px}}
+@media(max-width:560px){header{height:auto;padding:17px 5%;flex-wrap:wrap;gap:15px}.logo{font-size:21px}nav{order:3;width:100%;justify-content:space-between;gap:8px;font-size:9px}.header-right{font-size:9px}.hero-copy{padding:55px 8%}.hero-image{min-height:350px}.section{padding:60px 5%}.categories{grid-template-columns:1fr}.category{height:330px}.products{gap:12px}.product-image{height:220px}.product-info{padding:13px 10px}.product-info h3{font-size:16px}.section-head h2{font-size:34px}}
+
+/* Added boutique shopping features */
+.product-image img{width:100%;height:100%;object-fit:cover}
+.product-card .product-info{min-height:245px}
+.product-card .product-actions{display:grid;grid-template-columns:1fr 1fr}
+.product-card .product-actions .details-btn{grid-column:1/-1}
+.product-card .product-actions button:disabled{opacity:.5;cursor:not-allowed}
+.catalog-empty{grid-column:1/-1;text-align:center;padding:60px 15px;color:#77716a;background:#fff}
+.catalog-empty h3{font:28px Georgia,serif;color:#171512;font-weight:normal}
+
+.account-trigger{background:transparent;border:1px solid var(--line);padding:10px 12px;font-size:9px;letter-spacing:1px;text-transform:uppercase;margin-right:8px}
+.account-trigger:hover{border-color:var(--gold);color:var(--gold)}
+.shop-tools{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:-14px 0 30px}
+.filter-btn{border:1px solid var(--line);background:transparent;padding:10px 16px;font-size:9px;letter-spacing:1.2px;text-transform:uppercase}
+.filter-btn.active,.filter-btn:hover{background:var(--ink);border-color:var(--ink);color:white}
+.product-image{cursor:pointer}
+.size-label{display:block;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:13px 0 6px}
+.size-select{width:100%;padding:9px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:11px}
+.product-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.product-actions .details-btn{grid-column:1/-1;background:transparent;color:var(--gold);border:1px solid var(--line)}
+.product-actions .details-btn:hover{background:#f3eee7}
+.product-card[hidden]{display:none}
+.modal-backdrop{position:fixed;inset:0;background:rgba(20,17,14,.62);z-index:50;display:none;align-items:center;justify-content:center;padding:18px}
+.modal-backdrop.open{display:flex}
+.modal-box{background:#fbf9f5;width:min(680px,100%);max-height:90vh;overflow:auto;padding:28px;position:relative}
+.modal-close{position:absolute;right:16px;top:12px;border:0;background:transparent;font-size:27px}
+.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}
+.detail-layout img{width:100%;max-height:480px;object-fit:cover}
+.detail-layout h2,.account-box h2{font:32px Georgia,serif;font-weight:normal}
+.detail-layout p,.account-box p{font-size:13px;line-height:1.8;color:var(--muted)}
+.account-box{max-width:420px;margin:auto}
+.account-box input{width:100%;padding:13px;margin:7px 0;border:1px solid var(--line);background:white}
+.account-tabs{display:flex;gap:8px;margin-bottom:18px}
+.account-tabs button{flex:1;padding:11px;border:1px solid var(--line);background:transparent}
+.account-tabs button.active{background:var(--ink);color:white}
+.form-submit{width:100%;padding:14px;background:var(--ink);color:white;border:0;margin-top:12px;letter-spacing:1px;text-transform:uppercase;font-size:10px}
+.small-note{font-size:10px!important;color:#8b8175!important}
+@media(max-width:600px){.detail-layout{grid-template-columns:1fr}.detail-layout img{max-height:300px}.modal-box{padding:22px 17px}.account-trigger{margin:0}}
+
+
+/* BLACK & GOLD LUXURY THEME */
+:root{--ink:#080808;--muted:#c2b69f;--cream:#0b0b0b;--gold:#d4af37;--line:#4b3b17;--white:#f7f0df}
+body{background:#090909;color:#f5edda}
+.announcement{background:#d4af37;color:#090909;font-weight:bold}
+header{background:#090909;border-bottom:1px solid #80651e;color:#f5edda}
+.logo{color:#f4e7bd}.logo span{color:#d4af37}
+nav a:hover,.text-link:hover{color:#e6c45a}
+.cart-trigger,.account-trigger{border-color:#d4af37;color:#e8d59c;background:transparent}
+.cart-trigger:hover,.account-trigger:hover{background:#d4af37;color:#080808;border-color:#d4af37}
+.product-actions button{border-color:#d4af37}
+.add-cart{color:#e8d59c;background:#101010}.buy-now,.checkout-btn,.btn,.form-submit{background:#d4af37;color:#080808;border-color:#d4af37;font-weight:bold}
+.add-cart:hover,.buy-now:hover,.checkout-btn:hover,.btn:hover,.form-submit:hover{background:#f0d779;color:#080808;border-color:#f0d779}
+.cart-overlay{background:rgba(0,0,0,.78)}
+.cart-panel{background:#101010;color:#f5edda;box-shadow:-10px 0 35px rgba(0,0,0,.55)}
+.cart-head{border-color:#57451b}.cart-head h2{color:#e5c45d}.close-cart{color:#e5c45d}
+.cart-item{border-color:#3e3218}.cart-item p,.product-info p,.hero-copy p,.section-head p,.note p{color:#c5b99f}
+.qty-controls button,.remove-item{background:#171717;color:#e8d59c;border-color:#6a531e}
+.empty-cart{color:#c5b99f}.hero{background:#111;}
+.hero-copy{background:radial-gradient(ellipse at 15% 50%,#29210e 0%,#101010 48%,#080808 100%)}
+.eyebrow{color:#e2bd4e}h1,.section-head h2,.note h2{color:#f2dfaa}
+.hero-copy p{color:#c9bea8}.hero-image{background-color:#211b0e}
+.section{background:#0a0a0a}.section#shop{background:#111!important}
+.category{background:#201a0d;border:1px solid #4a3915}
+.category-label{background:linear-gradient(transparent,rgba(0,0,0,.9));color:#fff1c5}
+.product-card{background:#151515;border:1px solid #4a3915}
+.product-image{background:#211b0e}.product-info h3{color:#f1dfb1}.price{color:#e4c35a}
+.tag{background:#d4af37;color:#090909;font-weight:bold}
+.note{background:linear-gradient(120deg,#17130a,#090909);border-top:1px solid #6a531e;border-bottom:1px solid #6a531e}
+footer{background:#030303;border-top:1px solid #80651e;color:#f5edda}
+footer p,footer a{color:#c5b99f}footer h4,.footer-brand{color:#e9d28a}.footer-brand small{color:#d4af37}
+.copyright{border-color:#4b3b17;color:#a99a7b}
+.filter-btn{border-color:#5b471d;color:#e8d59c;background:#111}
+.filter-btn.active,.filter-btn:hover{background:#d4af37;border-color:#d4af37;color:#080808}
+.size-label{color:#d5c69e}.size-select{background:#111;color:#f5edda;border-color:#6a531e}
+.product-actions .details-btn{color:#e3c35b;border-color:#6a531e;background:#111}
+.product-actions .details-btn:hover{background:#2a210e}
+.catalog-empty{background:#151515;color:#c5b99f}.catalog-empty h3{color:#f2dfaa}
+.modal-backdrop{background:rgba(0,0,0,.84)}
+.modal-box{background:#111;color:#f5edda;border:1px solid #80651e;box-shadow:0 20px 70px rgba(0,0,0,.65)}
+.modal-close{color:#e4c35a}.detail-layout h2,.account-box h2{color:#f2dfaa}
+.detail-layout p,.account-box p{color:#c5b99f}
+.account-box input,.account-box input:focus{background:#090909;color:#f5edda;border:1px solid #6a531e;outline-color:#d4af37}
+.account-tabs button{border-color:#6a531e;color:#e8d59c;background:#0a0a0a}
+.account-tabs button.active{background:#d4af37;color:#080808;border-color:#d4af37}
+.form-submit{width:100%;padding:13px;border:1px solid #d4af37;cursor:pointer}
+.small-note{color:#b8a987}
+::selection{background:#d4af37;color:#080808}
+@media(max-width:560px){nav{color:#e8d59c}}
+
+.collection-placeholder{height:100%;min-height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(145deg,#17130a,#080808);border:1px dashed #b89435;color:#d4af37;text-align:center}.collection-placeholder span{font:48px Georgia}.collection-placeholder small{font-size:12px;letter-spacing:1px}.collection-tile.has-photo .collection-placeholder{display:none}.collection-tile .collection-photo{width:100%;height:100%;min-height:330px;object-fit:cover;display:block}
+</style>
+</head>
+<body>
+<div class="announcement">A considered collection of timeless style · Welcome to Zadaish Couture</div>
+<header>
+  <a class="logo" href="#">ZADAISH COUTURE<span>TIMELESS ELEGANCE</span></a>
+  <nav><a href="#home">Home</a><a href="#collections">Collections</a><a href="#shop">Shop</a><a href="#about">Our Story</a><a href="#contact">Contact</a></nav>
+  <div class="header-actions"><button class="account-trigger" id="openAccount" type="button">Login / Sign Up</button><button class="cart-trigger" id="openCart" type="button">Bag (<span id="cartCount">0</span>)</button></div>
+</header>
+<main>
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <div class="eyebrow">The art of dressing beautifully</div>
+    <h1>Elegance in<br>every detail.</h1>
+    <p>Discover thoughtfully chosen styles that celebrate confidence, craftsmanship and timeless beauty. Welcome to a more considered wardrobe.</p>
+    <a class="btn" href="#shop">Discover the collection</a>
+  </div>
+  <div class="hero-image" role="img" aria-label="Elegant fashion editorial"></div>
+</section>
+<section class="section" id="collections">
+  <div class="section-head"><div class="eyebrow">Curated for you</div><h2>Explore the collections</h2><p>Pieces for every moment, made to feel special.</p></div>
+  <div class="categories">
+    <a class="category collection-tile" data-slot="everyday" href="#shop"><div class="collection-placeholder"><span>＋</span><small>Add photo from Admin Panel</small></div><div class="category-label"><h3>Everyday Elegance</h3><span>Explore collection ↗</span></div></a>
+    <a class="category collection-tile" data-slot="statement" href="#shop"><div class="collection-placeholder"><span>＋</span><small>Add photo from Admin Panel</small></div><div class="category-label"><h3>Statement Dresses</h3><span>Explore collection ↗</span></div></a>
+    <a class="category collection-tile" data-slot="season" href="#shop"><div class="collection-placeholder"><span>＋</span><small>Add photo from Admin Panel</small></div><div class="category-label"><h3>New Season</h3><span>Explore collection ↗</span></div></a>
+  </div>
+</section>
+<section class="section" id="shop" style="background:#fbf9f5">
+  <div class="section-head"><div class="eyebrow">The latest edit</div><h2>Featured pieces</h2><p>A preview of your collection. Replace these sample products with your own.</p></div>
+  <p id="catalogStatus" style="text-align:center;color:#77716a;font-size:12px;margin:-14px 0 24px">Up to 50 curated pieces · New arrivals added regularly</p>
+  <div class="shop-tools" aria-label="Filter products">
+    <button class="filter-btn active" data-filter="all" type="button">All</button>
+    <button class="filter-btn" data-filter="everyday" type="button">Everyday</button>
+    <button class="filter-btn" data-filter="dresses" type="button">Dresses</button>
+    <button class="filter-btn" data-filter="formal" type="button">Formal</button>
+    <button class="filter-btn" data-filter="new" type="button">New Arrivals</button>
+  </div>
+  <div class="products" id="productGrid"><p class="empty-cart">Loading the collection…</p></div>
+</section>
+<section class="note" id="about"><div class="eyebrow">Our philosophy</div><h2>Style that feels like you.</h2><p>At Zadaish Couture, we believe true elegance lives in the details. Our collection is a celebration of thoughtful style, beautiful expression and pieces you will love wearing.</p></section>
+</main>
+
+
+<div class="modal-backdrop" id="detailModal" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-label="Product details">
+    <button class="modal-close" data-close="detailModal" aria-label="Close">×</button>
+    <div class="detail-layout">
+      <img id="detailImage" src="" alt="Selected clothing">
+      <div><div class="eyebrow">Zadaish Couture</div><h2 id="detailName">Product name</h2><div class="price" id="detailPrice"></div><p id="detailDescription"></p><label class="size-label" for="detailSize">Select size</label><select class="size-select" id="detailSize"><option value="">Choose size</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select><button class="form-submit" id="detailAdd" type="button">Add to Cart</button></div>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop" id="accountModal" aria-hidden="true">
+  <div class="modal-box account-box" role="dialog" aria-modal="true" aria-label="Customer account">
+    <button class="modal-close" data-close="accountModal" aria-label="Close">×</button>
+    <div class="eyebrow">Welcome to Zadaish Couture</div><h2>Your Account</h2>
+    <div class="account-tabs"><button type="button" class="active" data-account-tab="login">Login</button><button type="button" data-account-tab="signup">Sign Up</button></div>
+    <form id="accountForm">
+      <input id="accountName" type="text" placeholder="Your name" autocomplete="name" hidden>
+      <input id="accountEmail" type="email" placeholder="Email address" autocomplete="email" required>
+      <input id="accountPassword" type="password" placeholder="Password" autocomplete="current-password" required>
+      <button class="form-submit" id="accountSubmit" type="submit">Login</button>
+    </form>
+    <p class="small-note">This is a front-end sample form only. Secure customer accounts require a website backend and database.</p>
+    <p id="accountMessage" class="small-note" aria-live="polite"></p>
+  </div>
+</div>
+
+<div class="cart-overlay" id="cartOverlay" aria-hidden="true">
+  <aside class="cart-panel" role="dialog" aria-modal="true" aria-label="Shopping cart">
+    <div class="cart-head"><h2>Your Shopping Bag</h2><button class="close-cart" id="closeCart" aria-label="Close cart">×</button></div>
+    <div id="cartItems"><div class="empty-cart">Your bag is currently empty.</div></div>
+    <div class="cart-total"><strong>Subtotal</strong><strong id="cartTotal">PKR 0</strong></div>
+    <button class="checkout-btn" id="checkoutBtn" type="button">Continue to Order</button>
+    <p style="font-size:10px;color:#77716a;line-height:1.7">Demo checkout: connect your WhatsApp number or payment service before accepting real orders.</p>
+  </aside>
+</div>
+
+<footer id="contact">
+  <div class="footer-top"><div><div class="footer-brand">ZADAISH COUTURE<small>TIMELESS ELEGANCE</small></div><p>Thoughtful fashion. Timeless style.</p></div><div><h4>Explore</h4><p><a href="#collections">Collections</a><br><a href="#shop">Shop</a><br><a href="#about">Our Story</a></p></div><div><h4>Get in touch</h4><p>Email: your-email@example.com<br>Instagram: @your-instagram<br>WhatsApp: +92 XXX XXXXXXX</p></div></div>
+  <div class="copyright">© 2026 Zadaish Couture. All rights reserved. <span style="float:right">Designed with elegance.</span></div>
+</footer>
+
+<script>
+(() => {
+  const cart = [];
+  let activeDetailCard = null;
+  let accountMode = 'login';
+  const overlay = document.getElementById('cartOverlay');
+  const cartItems = document.getElementById('cartItems');
+  const cartCount = document.getElementById('cartCount');
+  const cartTotal = document.getElementById('cartTotal');
+
+  function money(value) { return 'PKR ' + value.toLocaleString('en-PK'); }
+  function getSize(card) { return card.querySelector('.size-select')?.value || ''; }
+  function getProduct(card) {
+    return {
+      productId: Number(card.dataset.productId),
+      name: card.querySelector('h3').textContent.trim(),
+      price: Number(card.querySelector('.price').textContent.replace(/[^\d]/g, '')),
+      image: card.querySelector('img').src,
+      description: card.querySelector('.product-info p').textContent.trim(),
+      size: getSize(card)
+    };
+  }
+  function renderCart() {
+    cartCount.textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+    const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    cartTotal.textContent = money(total);
+    if (!cart.length) {
+      cartItems.innerHTML = '<div class="empty-cart">Your bag is currently empty.</div>';
+      return;
+    }
+    cartItems.innerHTML = cart.map((item, index) => `
+      <div class="cart-item">
+        <img src="${item.image}" alt="">
+        <div><h3>${item.name}</h3><p>${money(item.price)} · Size: ${item.size}</p>
+          <div class="qty-controls"><button type="button" data-action="minus" data-index="${index}">−</button><span>${item.qty}</span><button type="button" data-action="plus" data-index="${index}">+</button></div>
+          <button class="remove-item" type="button" data-action="remove" data-index="${index}">Remove</button>
+        </div>
+      </div>`).join('');
+  }
+  function openCart() { overlay.classList.add('open'); overlay.setAttribute('aria-hidden', 'false'); }
+  function closeCart() { overlay.classList.remove('open'); overlay.setAttribute('aria-hidden', 'true'); }
+  function addProduct(card, sizeOverride = '', openAfter = false) {
+    const product = getProduct(card);
+    product.size = sizeOverride || product.size;
+    if (!product.size) { alert('Please select a size first.'); return false; }
+    const existing = cart.find(item => item.name === product.name && item.size === product.size);
+    if (existing) existing.qty += 1;
+    else cart.push({...product, qty: 1});
+    renderCart();
+    if (openAfter) openCart();
+    return true;
+  }
+  function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  }
+  function makeProductCard(p) {
+    const card = document.createElement('article');
+    card.className = 'product-card';
+    card.dataset.category = p.category || 'everyday';
+    card.dataset.productId = p.id;
+    const image = p.image_url || 'https://placehold.co/700x900/f1ece5/776b5c?text=Zadaish+Couture';
+    card.innerHTML = `
+      <div class="product-image"><img src="${escapeHtml(image)}" alt="${escapeHtml(p.name)}" loading="lazy"></div>
+      <div class="product-info">
+        <h3>${escapeHtml(p.name)}</h3>
+        <p>${escapeHtml(p.description || 'A thoughtfully selected piece from Zadaish Couture.')}</p>
+        <div class="price">PKR ${Number(p.price).toLocaleString('en-PK')}</div>
+        <label class="size-label">Select size</label>
+        <select class="size-select" aria-label="Select size">
+          <option value="">Choose size</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
+        </select>
+        <div class="product-actions">
+          <button class="details-btn" type="button">View Details</button>
+          <button class="add-cart" type="button">Add to Cart</button>
+          <button class="buy-now" type="button">Buy Now</button>
+        </div>
+      </div>`;
+    return card;
+  }
+  async function loadProducts() {
+    const grid = document.getElementById('productGrid');
+    const status = document.getElementById('catalogStatus');
+    try {
+      const response = await fetch('/api/products');
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Could not load products.');
+      grid.innerHTML = '';
+      data.products.forEach(p => grid.appendChild(makeProductCard(p)));
+      status.textContent = `${data.products.length} of 50 dresses displayed`;
+      if (!data.products.length) {
+        grid.innerHTML = '<div class="catalog-empty"><h3>Your collection is coming soon</h3><p>New pieces will appear here as soon as the store owner adds them.</p></div>';
+      }
+    } catch (error) {
+      status.textContent = 'The collection could not load. Please refresh in a moment.';
+      grid.innerHTML = '<div class="catalog-empty"><h3>Collection temporarily unavailable</h3><p>Please try again shortly.</p></div>';
+    }
+  }
+  document.getElementById('productGrid').addEventListener('click', event => {
+    const button = event.target.closest('button');
+    const card = event.target.closest('.product-card');
+    if (!card) return;
+    if (button?.classList.contains('add-cart')) addProduct(card);
+    else if (button?.classList.contains('buy-now')) addProduct(card, '', true);
+    else if (button?.classList.contains('details-btn') || event.target.closest('.product-image')) openDetails(card);
+  });
+
+  // Product category filtering
+  document.querySelectorAll('.filter-btn').forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      button.classList.add('active');
+      const filter = button.dataset.filter;
+      document.querySelectorAll('.product-card').forEach(card => {
+        card.hidden = filter !== 'all' && card.dataset.category !== filter && !(filter === 'new' && card.querySelector('.tag'));
+      });
+    });
+  });
+
+  // Product detail modal
+  const detailModal = document.getElementById('detailModal');
+  function openDetails(card) {
+    activeDetailCard = card;
+    const product = getProduct(card);
+    document.getElementById('detailImage').src = product.image;
+    document.getElementById('detailName').textContent = product.name;
+    document.getElementById('detailPrice').textContent = money(product.price);
+    document.getElementById('detailDescription').textContent = product.description + ' Available in selected sizes. Please choose your size to add this piece to your bag.';
+    document.getElementById('detailSize').value = getSize(card);
+    detailModal.classList.add('open');
+    detailModal.setAttribute('aria-hidden', 'false');
+  }
+  document.getElementById('detailAdd').addEventListener('click', () => {
+    if (!activeDetailCard) return;
+    const size = document.getElementById('detailSize').value;
+    if (!size) { alert('Please select a size first.'); return; }
+    if (addProduct(activeDetailCard, size, false)) {
+      detailModal.classList.remove('open');
+      detailModal.setAttribute('aria-hidden', 'true');
+      openCart();
+    }
+  });
+
+  // Account modal: visual demo only, no credentials are stored or sent.
+  const accountModal = document.getElementById('accountModal');
+  document.getElementById('openAccount').addEventListener('click', () => {
+    accountModal.classList.add('open');
+    accountModal.setAttribute('aria-hidden', 'false');
+  });
+  document.querySelectorAll('[data-account-tab]').forEach(button => {
+    button.addEventListener('click', () => {
+      accountMode = button.dataset.accountTab;
+      document.querySelectorAll('[data-account-tab]').forEach(b => b.classList.toggle('active', b === button));
+      document.getElementById('accountName').hidden = accountMode !== 'signup';
+      document.getElementById('accountName').required = accountMode === 'signup';
+      document.getElementById('accountPassword').autocomplete = accountMode === 'signup' ? 'new-password' : 'current-password';
+      document.getElementById('accountSubmit').textContent = accountMode === 'signup' ? 'Create Account' : 'Login';
+      document.getElementById('accountMessage').textContent = '';
+    });
+  });
+  document.getElementById('accountForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    const message = document.getElementById('accountMessage');
+    const submit = document.getElementById('accountSubmit');
+    submit.disabled = true;
+    message.textContent = 'Please wait...';
+    const payload = {
+      email: document.getElementById('accountEmail').value.trim(),
+      password: document.getElementById('accountPassword').value,
+      name: document.getElementById('accountName').value.trim()
+    };
+    try {
+      const response = await fetch('/api/auth/' + accountMode, {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify(payload)
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Could not sign in.');
+      localStorage.setItem('zadaishToken', data.token);
+      message.textContent = 'Welcome, ' + (data.user.name || data.user.email) + '! You are signed in.';
+    } catch (error) {
+      message.textContent = error.message + ' Make sure the website server is running.';
+    } finally { submit.disabled = false; }
+  });
+
+  // Cart controls and modal closing
+  document.getElementById('openCart').addEventListener('click', openCart);
+  document.getElementById('closeCart').addEventListener('click', closeCart);
+  overlay.addEventListener('click', event => { if (event.target === overlay) closeCart(); });
+  document.querySelectorAll('[data-close]').forEach(button => {
+    button.addEventListener('click', () => {
+      const modal = document.getElementById(button.dataset.close);
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    });
+  });
+  document.querySelectorAll('.modal-backdrop').forEach(modal => {
+    modal.addEventListener('click', event => {
+      if (event.target === modal) { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); }
+    });
+  });
+  cartItems.addEventListener('click', event => {
+    const button = event.target.closest('button[data-action]');
+    if (!button) return;
+    const index = Number(button.dataset.index);
+    const action = button.dataset.action;
+    if (action === 'plus') cart[index].qty += 1;
+    if (action === 'minus') cart[index].qty -= 1;
+    if (action === 'remove' || cart[index].qty <= 0) cart.splice(index, 1);
+    renderCart();
+  });
+
+  // WhatsApp checkout. Replace the sample phone number with the shop's real number.
+  document.getElementById('checkoutBtn').addEventListener('click', async () => {
+    if (!cart.length) { alert('Your shopping bag is empty. Please add a product first.'); return; }
+    const token = localStorage.getItem('zadaishToken');
+    if (!token) {
+      alert('Please Login / Sign Up before placing an order.');
+      document.getElementById('accountModal').classList.add('open');
+      document.getElementById('accountModal').setAttribute('aria-hidden', 'false');
+      return;
+    }
+    const items = cart.map(item => ({productId:item.productId, size:item.size, quantity:item.qty}));
+    const button = document.getElementById('checkoutBtn');
+    button.disabled = true;
+    try {
+      const response = await fetch('/api/orders', {
+        method:'POST',
+        headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
+        body:JSON.stringify({items})
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Order could not be saved.');
+      const phone = '923001234567'; // Replace with your WhatsApp number, digits only.
+      const summary = items.map(i => `${i.name} | Size ${i.size} | Qty ${i.quantity} | PKR ${(i.unitPrice*i.quantity).toLocaleString('en-PK')}`).join('\n');
+      const message = `New Zadaish Couture order #${data.orderId}\n${summary}\nTotal: PKR ${data.total.toLocaleString('en-PK')}`;
+      if (phone !== '923001234567') window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank');
+      alert('Your order has been saved! Order number: ' + data.orderId + (phone === '923001234567' ? '\nAdd your WhatsApp number in the code to send it there.' : ''));
+      cart.splice(0, cart.length); renderCart();
+    } catch(error) { alert(error.message); }
+    finally { button.disabled = false; }
+  });
+  renderCart();
+  loadProducts();
+})();
+async function loadCollectionImages(){
+ try{const r=await fetch('/api/site-images');if(!r.ok)return;const d=await r.json();document.querySelectorAll('.collection-tile').forEach(tile=>{const url=d.images&&d.images[tile.dataset.slot];if(!url)return;const img=document.createElement('img');img.className='collection-photo';img.src=url;img.alt='Zadaish Couture collection';tile.insertBefore(img,tile.querySelector('.category-label'));tile.classList.add('has-photo');});}catch(e){console.warn('Collection photos could not be loaded.');}
+}
+loadCollectionImages();
+</script>
+
+</body>
+</html>
